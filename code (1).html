@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-mode="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link id="doc-favicon" rel="icon" type="image/png" href="edugradeportal_preview.png" />
+
+  <meta property="og:title" content="LJNHS EduGrade Portal" />
+  <meta property="og:description" content="Lopez Jaena National High School EduGrade Portal" />
+  <meta property="og:image" content="https://serr-prinz.github.io/EduGradePortal-Website/edugradeportal_preview.png" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LJNHS EduGrade Portal" />
+  <meta name="twitter:description" content="Lopez Jaena National High School EduGrade Portal" />
+  <meta name="twitter:image" content="https://serr-prinz.github.io/EduGradePortal-Website/edugradeportal_preview.png" />
+
+  <title id="doc-page-title">LJNHS EduGrade Portal — Official digital academic grade status portal.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zwaka8conu");
+  </script>
+
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-input: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-modal-backdrop: rgba(15, 23, 42, 0.62);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent-primary: #4f46e5;
+      --accent-primary-hover: #4338ca;
+      --accent-secondary: #059669;
+      --accent-soft: #eef2ff;
+      --accent-soft-text: #3730a3;
+      --success-soft: #dcfce7;
+      --success-text: #166534;
+      --warning-soft: #fef3c7;
+      --warning-text: #92400e;
+      --danger-soft: #ffe4e6;
+      --danger-text: #9f1239;
+      --male-soft: #e0f2fe;
+      --male-text: #0369a1;
+      --female-soft: #fce7f3;
+      --female-text: #be185d;
+      --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      --grid-border: #cbd5e1;
+      --grid-focus-bg: rgba(79, 70, 229, 0.1);
+      --grid-updated-bg: rgba(16, 185, 129, 0.18);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #020617;
+      --bg-surface: #0f172a;
+      --bg-surface-alt: #1e293b;
+      --bg-input: #020617;
+      --bg-header: rgba(15, 23, 42, 0.92);
+      --bg-modal-backdrop: rgba(2, 6, 23, 0.78);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #818cf8;
+      --accent-secondary: #10b981;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-soft-text: #c7d2fe;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-text: #6ee7b7;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-text: #fcd34d;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --danger-text: #fda4af;
+      --male-soft: rgba(14, 165, 233, 0.16);
+      --male-text: #7dd3fc;
+      --female-soft: rgba(236, 72, 153, 0.16);
+      --female-text: #f9a8d4;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --grid-border: #334155;
+      --grid-focus-bg: rgba(99, 102, 241, 0.18);
+      --grid-updated-bg: rgba(16, 185, 129, 0.22);
+    }
+
+    html { scroll-behavior: smooth; }
+    html, body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    body { position: relative; isolation: isolate; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("./school-logo-transparent.png");
+      background-repeat: no-repeat;
+      background-position: center 52%;
+      background-size: min(82vw, 760px) auto;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    [data-theme="dark"] body::before { opacity: 0.075; filter: brightness(1.15); }
+    body > main { position: relative; z-index: 1; }
+
+    .portal-header.liquid-glass-header {
+      background-color: var(--bg-header);
+      border-color: var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+    .portal-card.liquid-glass-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+    }
+    .portal-surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .portal-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .portal-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .portal-btn-primary { background-color: var(--accent-primary); color: #ffffff; }
+    .portal-btn-primary:hover { background-color: var(--accent-primary-hover); }
+    .portal-btn-secondary {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+    .portal-btn-secondary:hover { border-color: var(--accent-primary); }
+    .portal-table th {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .portal-table td { border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); }
+    .portal-table tr:hover td { background-color: var(--bg-surface-alt); }
+    .portal-modal-backdrop { background-color: var(--bg-modal-backdrop); backdrop-filter: blur(4px); }
+    .portal-modal-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+    }
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+
+    .gsheet-table { border-collapse: collapse; }
+    .gsheet-table th, .gsheet-table td { border: 1px solid var(--grid-border); }
+    .gsheet-cell-input { background-color: transparent; color: var(--text-primary); }
+    .gsheet-cell-input:focus {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: -2px;
+      background-color: var(--grid-focus-bg);
+    }
+    @keyframes rosterPulse {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .roster-highlight-pulse { animation: rosterPulse 1.1s ease-out 2; border-color: var(--accent-primary) !important; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+    .liquid-glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+    [data-theme="dark"] .liquid-glass-card {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+    }
+    .liquid-glass-header {
+      background: rgba(255, 255, 255, 0.75) !important;
+      backdrop-filter: blur(20px) saturate(200%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(200%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+    }
+    [data-theme="dark"] .liquid-glass-header {
+      background: rgba(15, 23, 42, 0.75) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="toast-container" class="fixed top-4 right-4 z-[80] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <header class="sticky top-0 z-30 border-b portal-header liquid-glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer min-w-0" onclick="handleBrandClick()">
+        <img src="./school-header-icon.png" alt="Lopez Jaena National High School logo" class="w-10 h-10 rounded-full object-contain shrink-0" />
+        <div class="truncate">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="brand-portal-name" class="font-extrabold text-sm sm:text-base tracking-tight text-theme-primary truncate">
+              LJNHS EduGrade Portal
+            </span>
+          </div>
+          <div id="brand-portal-subtitle" class="text-[11px] text-theme-muted hidden sm:block truncate">
+            Lopez Jaena National High School • Murcia, Negros Occidental
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center p-1 rounded-xl portal-surface-alt" role="group" aria-label="Theme Mode">
+          <button type="button" onclick="setThemeMode('light')" id="theme-mode-light" title="Light Theme" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all">
+            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Light</span>
+          </button>
+          <button type="button" onclick="setThemeMode('dark')" id="theme-mode-dark" title="Dark Theme" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Dark</span>
+          </button>
+          <button type="button" onclick="setThemeMode('system')" id="theme-mode-system" title="System Theme" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all">
+            <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">System</span>
+          </button>
+        </div>
+
+        <div id="nav-user-controls" class="hidden items-center gap-2">
+          <div class="hidden sm:flex flex-col text-right mr-1">
+            <span id="nav-user-name" class="text-xs font-bold text-theme-primary leading-tight">User</span>
+            <span id="nav-user-role" class="text-[11px] text-indigo-500 font-semibold">Role</span>
+          </div>
+          <button type="button" onclick="logout()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- LANDING VIEW -->
+    <section id="view-landing" class="space-y-8">
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 sm:p-10">
+        <div class="min-w-0">
+          <h1 id="landing-welcome-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-theme-primary">
+            Welcome to LJNHS EduGrade Portal
+          </h1>
+          <p id="landing-welcome-subtitle" class="mt-2 text-sm sm:text-base text-theme-secondary">
+            Lopez Jaena National High School, Murcia, Negros Occidental • Official digital academic grade status portal.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" onclick="openRoleSignInModal('student')" class="portal-card liquid-glass-card group p-7 rounded-2xl flex items-center justify-center gap-3 text-center hover:border-indigo-500 transition-all cursor-pointer">
+          <i data-lucide="book-open-check" class="w-6 h-6 text-indigo-500 group-hover:scale-110 transition-transform"></i>
+          <span class="text-lg font-extrabold text-theme-primary">Student</span>
+        </button>
+        <button type="button" onclick="openRoleSignInModal('teacher')" class="portal-card liquid-glass-card group p-7 rounded-2xl flex items-center justify-center gap-3 text-center hover:border-emerald-500 transition-all cursor-pointer">
+          <i data-lucide="clipboard-edit" class="w-6 h-6 text-emerald-500 group-hover:scale-110 transition-transform"></i>
+          <span class="text-lg font-extrabold text-theme-primary">Teacher</span>
+        </button>
+        <button type="button" onclick="openRoleSignInModal('adviser')" class="portal-card liquid-glass-card group p-7 rounded-2xl flex items-center justify-center gap-3 text-center hover:border-sky-500 transition-all cursor-pointer">
+          <i data-lucide="users-round" class="w-6 h-6 text-sky-500 group-hover:scale-110 transition-transform"></i>
+          <span class="text-lg font-extrabold text-theme-primary">Adviser</span>
+        </button>
+        <button type="button" onclick="openRoleSignInModal('admin')" class="portal-card liquid-glass-card group p-7 rounded-2xl flex items-center justify-center gap-3 text-center hover:border-amber-500 transition-all cursor-pointer">
+          <i data-lucide="shield-check" class="w-6 h-6 text-amber-500 group-hover:scale-110 transition-transform"></i>
+          <span class="text-lg font-extrabold text-theme-primary">Administrator</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STUDENT VIEW -->
+    <section id="view-student" data-clarity-mask="true" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 portal-card liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500">Student Portal</span>
+                <span id="stu-welcome-sex-badge" class="px-2.5 py-1 rounded-full text-xs font-bold">Male</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="stu-term-select" class="text-xs font-bold text-theme-secondary">Term:</label>
+                <select id="stu-term-select" onchange="handleStudentTermChange(this.value)" class="portal-input rounded-xl px-3 py-1.5 text-xs font-bold">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+                <button type="button" onclick="openStudentPasswordModal()" class="portal-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                  <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                  <span>Change Password</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <h2 id="stu-welcome-name" class="text-2xl sm:text-3xl font-extrabold text-theme-primary">Student Name</h2>
+              <p class="text-xs sm:text-sm text-theme-muted mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>ID: <strong id="stu-own-id" class="font-mono text-theme-primary"></strong></span>
+                <span>Sex: <strong id="stu-welcome-sex" class="text-theme-primary"></strong></span>
+                <span>Grade &amp; Section: <strong id="stu-welcome-section" class="text-theme-primary"></strong></span>
+                <span>Active Term: <strong id="stu-welcome-term" class="text-indigo-500">Term 1</strong></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border-subtle)]">
+            <div class="portal-surface-alt rounded-2xl p-3.5">
+              <div class="text-[11px] font-semibold text-theme-muted">Total Subjects</div>
+              <div id="stu-stat-total" class="text-2xl font-extrabold text-theme-primary mt-0.5">0</div>
+            </div>
+            <div class="portal-surface-alt rounded-2xl p-3.5">
+              <div class="text-[11px] font-semibold text-theme-muted">Submitted Grades</div>
+              <div id="stu-stat-encoded" class="text-2xl font-extrabold text-emerald-500 mt-0.5">0</div>
+            </div>
+            <div class="portal-surface-alt rounded-2xl p-3.5">
+              <div class="text-[11px] font-semibold text-theme-muted">Pending</div>
+              <div id="stu-stat-pending" class="text-2xl font-extrabold text-amber-500 mt-0.5">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 portal-card liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-theme-muted">Grade Submission Completeness</span>
+              <span id="stu-completeness-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-500">0%</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-3">
+              <span id="stu-completeness-pct" class="text-4xl font-extrabold text-theme-primary">0%</span>
+              <span id="stu-completeness-fraction" class="text-xs text-theme-muted">(0 of 0 subjects submitted)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full portal-surface-alt overflow-hidden mt-4 p-0.5">
+              <div id="stu-completeness-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="mt-5 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600/15 via-indigo-500/10 to-emerald-500/15 border-2 border-indigo-500/40 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4 text-indigo-500"></i>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">Term Average Grade</span>
+              </div>
+              <span id="stu-term-average-grade" class="text-3xl sm:text-4xl font-mono font-extrabold tracking-tight text-indigo-500">—</span>
+            </div>
+          </div>
+          <p id="stu-completeness-note" class="mt-5 p-3.5 rounded-2xl portal-surface-alt text-xs text-theme-secondary leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl overflow-hidden">
+        <div class="p-6 border-b border-[var(--border-subtle)]">
+          <h3 class="text-lg font-extrabold text-theme-primary">Itemized Subject Grades — <span id="stu-table-term-label">Term 1</span></h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead id="stu-grades-thead"></thead>
+            <tbody id="stu-grades-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER VIEW -->
+    <section id="view-teacher" data-clarity-mask="true" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 portal-card liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">Teacher Portal</span>
+                <span id="tch-role-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500">Subject Teacher</span>
+              </div>
+              <button type="button" onclick="openTeacherCredentialsModal()" class="portal-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                <span>Change Password</span>
+              </button>
+            </div>
+            <h2 id="tch-welcome-name" class="text-2xl sm:text-3xl font-extrabold text-theme-primary">Teacher Name</h2>
+            <p class="text-xs sm:text-sm text-theme-muted">
+              ID: <strong id="tch-own-id" class="font-mono text-emerald-500"></strong> • Subject: <strong id="tch-welcome-subject" class="text-theme-primary"></strong>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-4 border-t border-[var(--border-subtle)]">
+            <button type="button" onclick="saveTeacherGradebook()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm transition-colors">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Save Grades</span>
+            </button>
+            <button type="button" onclick="openTeacherPasteGridModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-colors">
+              <i data-lucide="table" class="w-4 h-4"></i>
+              <span>Copy-Paste Grades from Excel</span>
+            </button>
+            <button type="button" onclick="exportTeacherClassWorkbook('xlsx')" class="portal-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Class Grade Sheet (.xlsx)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 portal-card liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-theme-muted">Grade Encoding Completeness</span>
+              <span id="tch-completeness-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-500/15 text-indigo-500">0%</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-3">
+              <span id="tch-completeness-pct" class="text-4xl font-extrabold text-theme-primary">0%</span>
+              <span id="tch-completeness-fraction" class="text-xs text-theme-muted">(0 of 0 final grades encoded)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full portal-surface-alt overflow-hidden mt-4 p-0.5">
+              <div id="tch-completeness-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <p class="mt-5 pt-4 border-t border-[var(--border-subtle)] text-xs text-theme-secondary">
+            Tracks encoded Final Grade entries for students in the active class and term.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 portal-card liquid-glass-card rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-theme-primary flex items-center gap-2">
+              <i data-lucide="calendar-range" class="w-4 h-4 text-indigo-500"></i>
+              <span>Class &amp; Term Context</span>
+            </h3>
+            <span id="tch-roster-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500">0 students</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="tch-grade-select" class="block text-[11px] font-bold uppercase text-theme-muted mb-1">Grade Level</label>
+              <select id="tch-grade-select" onchange="handleTeacherGradeChange(this.value)" class="portal-input w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label for="tch-section-select" class="block text-[11px] font-bold uppercase text-theme-muted mb-1">Section</label>
+              <select id="tch-section-select" onchange="handleTeacherSectionChange(this.value)" class="portal-input w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label for="tch-term-select" class="block text-[11px] font-bold uppercase text-theme-muted mb-1">Term</label>
+              <select id="tch-term-select" onchange="handleTeacherTermChange(this.value)" class="portal-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                <option value="Term 1">Term 1</option>
+                <option value="Term 2">Term 2</option>
+                <option value="Term 3">Term 3</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 portal-card liquid-glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-theme-primary flex items-center gap-2">
+            <i data-lucide="columns-3" class="w-4 h-4 text-emerald-500"></i>
+            <span>Component Columns</span>
+          </h3>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="portal-surface-alt rounded-2xl p-2.5">
+              <label for="tch-ww-count" class="block text-[11px] font-bold text-theme-muted mb-1">WW Count</label>
+              <select id="tch-ww-count" onchange="updateTeacherItemCount('wwCount', this.value)" class="portal-input w-full rounded-xl px-2 py-1.5 text-xs font-mono font-bold"></select>
+            </div>
+            <div class="portal-surface-alt rounded-2xl p-2.5">
+              <label for="tch-pt-count" class="block text-[11px] font-bold text-theme-muted mb-1">PT Count</label>
+              <select id="tch-pt-count" onchange="updateTeacherItemCount('ptCount', this.value)" class="portal-input w-full rounded-xl px-2 py-1.5 text-xs font-mono font-bold"></select>
+            </div>
+            <div class="portal-surface-alt rounded-2xl p-2.5">
+              <label for="tch-st-count" class="block text-[11px] font-bold text-theme-muted mb-1">ST Count</label>
+              <select id="tch-st-count" onchange="updateTeacherItemCount('stCount', this.value)" class="portal-input w-full rounded-xl px-2 py-1.5 text-xs font-mono font-bold"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h3 id="tch-gradebook-title" class="text-lg font-extrabold text-theme-primary">Direct Score &amp; Final Grade Encoding</h3>
+          <div class="relative flex-1 sm:w-56 sm:flex-none">
+            <i data-lucide="search" class="w-4 h-4 text-theme-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="tch-search-student" oninput="renderTeacherGradebookTable()" placeholder="Filter student..." class="portal-input w-full pl-9 pr-3 py-2 rounded-xl text-xs" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead id="tch-gradebook-thead"></thead>
+            <tbody id="tch-gradebook-tbody"></tbody>
+          </table>
+        </div>
+        <div class="px-5 sm:px-6 py-3.5 border-t border-[var(--border-subtle)] portal-surface-alt flex justify-end">
+          <button type="button" onclick="saveTeacherGradebook()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>Save Grades</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVISER VIEW -->
+    <section id="view-adviser" data-clarity-mask="true" class="hidden space-y-6">
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-500">Adviser Portal</span>
+            <span id="adv-role-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">Adviser</span>
+          </div>
+          <h2 id="adv-welcome-name" class="text-2xl sm:text-3xl font-extrabold text-theme-primary">Adviser Name</h2>
+          <p class="text-xs sm:text-sm text-theme-muted">
+            ID: <strong id="adv-own-id" class="font-mono text-sky-500"></strong> • Assigned Advisory Sections: <strong id="adv-assigned-count" class="text-sky-500">0</strong>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3">
+          <div>
+            <label for="adv-section-select" class="block text-[11px] font-bold uppercase text-theme-muted mb-1">Advisory Section</label>
+            <select id="adv-section-select" onchange="handleAdviserSectionChange(this.value)" class="portal-input rounded-xl px-3 py-2 text-xs font-bold min-w-[185px]"></select>
+          </div>
+          <div>
+            <label for="adv-term-select" class="block text-[11px] font-bold uppercase text-theme-muted mb-1">Term</label>
+            <select id="adv-term-select" onchange="handleAdviserTermChange(this.value)" class="portal-input rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="Term 1">Term 1</option>
+              <option value="Term 2">Term 2</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+          </div>
+          <div>
+            <label for="adv-subject-select" class="block text-[11px] font-bold uppercase text-theme-muted mb-1">Subject</label>
+            <select id="adv-subject-select" onchange="handleAdviserSubjectChange(this.value)" class="portal-input rounded-xl px-3 py-2 text-xs font-bold min-w-[185px]"></select>
+          </div>
+          <button type="button" onclick="downloadAdviserSubjectExcel('xlsx')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Download (.xlsx)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-theme-muted">Grade Submission Completeness</span>
+            <div class="flex flex-wrap items-baseline gap-2.5 mt-1.5">
+              <span id="adv-completeness-pct" class="text-3xl sm:text-4xl font-extrabold text-theme-primary">0%</span>
+              <span id="adv-completeness-fraction" class="text-xs text-theme-muted">(0 of 0 grade entries submitted)</span>
+            </div>
+          </div>
+          <span id="adv-completeness-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 text-sky-500 self-start sm:self-auto">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full portal-surface-alt overflow-hidden p-0.5">
+          <div id="adv-completeness-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-theme-primary">Students Lacking Grades</span>
+            <span id="adv-lacking-students-count" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">0 student(s)</span>
+          </div>
+          <div id="adv-lacking-grades-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+
+      <div id="adv-subject-encoding-card" class="hidden portal-card liquid-glass-card rounded-3xl overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span id="adv-encode-teacher-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500">Subject Teacher</span>
+            <h3 id="adv-encode-title" class="text-lg font-extrabold text-theme-primary mt-1">Encode Subject Grades</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1.5 portal-surface-alt rounded-xl px-2.5 py-1.5 text-xs">
+              <span class="font-bold text-theme-muted">WW:</span>
+              <select id="adv-ww-count" onchange="updateAdviserSubjectItemCount('wwCount', this.value)" class="portal-input rounded-lg px-2 py-1 text-xs font-mono font-bold"></select>
+              <span class="font-bold text-theme-muted ml-1">PT:</span>
+              <select id="adv-pt-count" onchange="updateAdviserSubjectItemCount('ptCount', this.value)" class="portal-input rounded-lg px-2 py-1 text-xs font-mono font-bold"></select>
+              <span class="font-bold text-theme-muted ml-1">ST:</span>
+              <select id="adv-st-count" onchange="updateAdviserSubjectItemCount('stCount', this.value)" class="portal-input rounded-lg px-2 py-1 text-xs font-mono font-bold"></select>
+            </div>
+            <button type="button" onclick="openAdviserPasteGridModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              <i data-lucide="table" class="w-3.5 h-3.5"></i>
+              <span>Paste from Excel</span>
+            </button>
+            <button type="button" onclick="saveAdviserSubjectGrades()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              <span>Save Subject Grades</span>
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead id="adv-encode-thead"></thead>
+            <tbody id="adv-encode-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl overflow-hidden">
+        <div class="p-6 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 id="adv-table-title" class="text-lg font-extrabold text-theme-primary">Consolidated Section Grades Across All Subjects</h3>
+          <span id="adv-student-count-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-500 self-start sm:self-auto">0 students</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead id="adv-consolidated-thead"></thead>
+            <tbody id="adv-consolidated-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+          <h3 class="text-lg font-extrabold text-theme-primary">Pre-Selected Subject Teachers &amp; Substitutes</h3>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="adv-selected-teachers-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">0 subject(s) configured</span>
+            <button type="button" onclick="saveAdviserSubjectTeachers()" class="portal-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              <span>Save Subject Teachers</span>
+            </button>
+          </div>
+        </div>
+        <div id="adv-subject-assignments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" data-clarity-mask="true" class="hidden space-y-6">
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500">Administrator Console</span>
+            <span id="adm-persistence-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold" style="background:var(--success-soft);color:var(--success-text);">Saved • Google Sheets Synced</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-theme-primary">Master Portal Setup &amp; Credentials</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="saveAllAdminPortalChanges()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Save &amp; Publish Changes</span>
+          </button>
+          <button type="button" onclick="downloadAllTeachersCredentials('xlsx')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Teacher List (.xlsx)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="adm-portal-name" class="block text-xs font-bold uppercase text-theme-muted mb-1">Portal Name</label>
+            <input type="text" id="adm-portal-name" class="portal-input w-full rounded-xl px-3.5 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="adm-portal-subtitle" class="block text-xs font-bold uppercase text-theme-muted mb-1">Portal Tagline / Subtitle</label>
+            <input type="text" id="adm-portal-subtitle" class="portal-input w-full rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-3">
+          <button type="button" onclick="saveAdminPortalBranding()" class="portal-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Save Portal Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl overflow-hidden">
+        <div class="p-6 border-b border-[var(--border-subtle)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-lg font-extrabold text-theme-primary">Administrator Accounts</h3>
+            <span id="adm-session-authority-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+          </div>
+          <div id="adm-role-management-actions" class="hidden flex-wrap items-center gap-2">
+            <button type="button" onclick="openAdminAddRoleModal()" class="portal-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>Add Admin Role</span>
+            </button>
+            <button type="button" onclick="downloadTemplateFile('admins', 'xlsx')" class="portal-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-500"></i>
+              <span>Role Template (.xlsx)</span>
+            </button>
+          </div>
+        </div>
+        <div id="adm-added-admin-restriction-banner" class="hidden px-6 py-3 border-b border-[var(--border-subtle)] text-xs font-semibold" style="background:var(--warning-soft);color:var(--warning-text);">
+          Only your own account details are visible here; Main Administrator credentials remain protected.
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead>
+              <tr>
+                <th class="py-3 px-6 font-bold uppercase">Name (A–Z)</th>
+                <th class="py-3 px-4 font-bold uppercase">Admin Role</th>
+                <th class="py-3 px-4 font-bold uppercase">Admin ID</th>
+                <th class="py-3 px-4 font-bold uppercase">Protection</th>
+                <th class="py-3 px-6 font-bold uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-accounts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl overflow-hidden">
+        <div class="p-6 border-b border-[var(--border-subtle)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <h3 class="text-lg font-extrabold text-theme-primary">Teachers &amp; Advisers Directory</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="adm-teacher-filter-grade" onchange="handleAdminTeacherGradeChange(this.value)" class="portal-input rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="ALL">All Grade Levels</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+              <option value="Grade 11">Grade 11</option>
+              <option value="Grade 12">Grade 12</option>
+            </select>
+            <button type="button" onclick="openAdminAddTeacherSheetModal()" class="portal-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold">
+              <i data-lucide="table" class="w-3.5 h-3.5"></i>
+              <span>Add Teachers (Paste Grid)</span>
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead>
+              <tr>
+                <th class="py-3 px-6 font-bold uppercase">Name (A–Z)</th>
+                <th class="py-3 px-4 font-bold uppercase">Sex</th>
+                <th class="py-3 px-4 font-bold uppercase">Role</th>
+                <th class="py-3 px-4 font-bold uppercase">Assigned Subjects</th>
+                <th class="py-3 px-4 font-bold uppercase">Advisory Section</th>
+                <th class="py-3 px-4 font-bold uppercase">User ID</th>
+                <th class="py-3 px-6 font-bold uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-teachers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="portal-card liquid-glass-card rounded-3xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+          <h3 class="text-lg font-extrabold text-theme-primary">Grade Levels &amp; Sections Directory</h3>
+          <button type="button" onclick="openAdminQuickSectionModal('Grade 7')" class="portal-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold">
+            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+            <span>Add Section</span>
+          </button>
+        </div>
+        <div id="adm-vertical-grade-levels" class="flex flex-col gap-4"></div>
+      </div>
+
+      <div id="adm-students-roster-card" class="portal-card liquid-glass-card rounded-3xl overflow-hidden transition-all">
+        <div class="p-6 border-b border-[var(--border-subtle)] space-y-4">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="text-lg font-extrabold text-theme-primary">Students Roster</h3>
+              <span id="adm-active-roster-filter-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500">Showing: All Sections</span>
+              <button type="button" id="adm-show-all-roster-btn" onclick="clearAdminRosterFilters()" class="hidden portal-btn-secondary px-2.5 py-1 rounded-lg text-xs font-bold">Show All Sections</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openAdminAddStudentSheetModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                <span>Add Students (Paste Grid)</span>
+              </button>
+              <button type="button" onclick="downloadTemplateFile('students', 'xlsx')" class="portal-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-500"></i>
+                <span>Template (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="adm-filter-grade" onchange="handleAdminFilterGradeChange(this.value)" class="portal-input rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="ALL">All Grade Levels</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+              <option value="Grade 11">Grade 11</option>
+              <option value="Grade 12">Grade 12</option>
+            </select>
+            <select id="adm-filter-section" onchange="handleAdminFilterSectionChange(this.value)" class="portal-input rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="ALL">All Sections</option>
+            </select>
+            <select id="adm-filter-sex" onchange="renderAdminStudentsTable()" class="portal-input rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="ALL">Male &amp; Female</option>
+              <option value="Male">Male Only</option>
+              <option value="Female">Female Only</option>
+            </select>
+            <input type="text" id="adm-student-search" oninput="renderAdminStudentsTable()" placeholder="Search student name or ID..." class="portal-input flex-1 min-w-[200px] sm:max-w-xs px-3 py-2 rounded-xl text-xs" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs portal-table">
+            <thead>
+              <tr>
+                <th class="py-3 px-6 font-bold uppercase">Name (A–Z)</th>
+                <th class="py-3 px-4 font-bold uppercase">Sex</th>
+                <th class="py-3 px-4 font-bold uppercase">Student ID</th>
+                <th class="py-3 px-4 font-bold uppercase">Grade Level</th>
+                <th class="py-3 px-4 font-bold uppercase">Section</th>
+                <th class="py-3 px-6 font-bold uppercase text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--border-subtle)] py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-theme-muted">
+      <div id="footer-brand-label" class="font-bold text-theme-secondary">LJNHS EduGrade Portal</div>
+      <div>Copyright 2026 Wel Cliff A. Novero. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- SIGN-IN MODAL -->
+  <div id="modal-signin" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="signin-role-tag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-500">Role</span>
+          <h3 id="signin-modal-title" class="text-xl font-extrabold text-theme-primary mt-1">Sign In</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-signin')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="signin-helper-note" class="text-xs text-theme-secondary leading-relaxed"></p>
+      <form id="loginForm" onsubmit="submitRoleSignIn(event)" class="space-y-4">
+        <div>
+          <label id="signin-id-label" for="loginUserId" class="block text-xs font-bold uppercase text-theme-muted mb-1">User ID</label>
+          <input type="text" id="loginUserId" required autocomplete="username" class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold uppercase text-theme-muted mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" class="portal-input w-full rounded-xl pl-3.5 pr-11 py-2.5 text-sm font-mono" />
+            <button type="button" id="toggleLoginPasswordBtn" onclick="toggleLoginPasswordVisibility()" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-theme-muted hover:text-theme-primary">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div id="loginErrorMsg" role="alert" class="hidden p-3 rounded-xl text-xs font-bold" style="background:var(--danger-soft);color:var(--danger-text);"></div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-signin')" class="portal-btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="submit" id="loginSubmitBtn" class="portal-btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD ADMIN ROLE MODAL -->
+  <div id="modal-adm-add-role" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Add Administrator Account</h3>
+        <button type="button" onclick="closeModal('modal-adm-add-role')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveAdditionalAdminRole(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Role Title</label>
+          <select id="adm-new-role-preset" class="portal-input w-full rounded-xl px-3.5 py-2 text-sm font-bold">
+            <option value="Principal">Principal</option>
+            <option value="ICT Coordinator">ICT Coordinator</option>
+            <option value="Academic Head">Academic Head</option>
+            <option value="Records Officer">Records Officer</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Full Name</label>
+          <input type="text" id="adm-new-role-name" required class="portal-input w-full rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Admin ID</label>
+            <input type="text" id="adm-new-role-id" required class="portal-input w-full rounded-xl px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Initial Password</label>
+            <input type="text" id="adm-new-role-pass" required class="portal-input w-full rounded-xl px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-adm-add-role')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="submit" class="portal-btn-primary px-5 py-2 rounded-xl text-xs font-bold">Add Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD TEACHERS PASTE MODAL -->
+  <div id="modal-adm-add-teacher-sheet" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-4xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Add Teachers (Paste from Excel)</h3>
+        <button type="button" onclick="closeModal('modal-adm-add-teacher-sheet')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-theme-muted">Paste tab-separated rows: <strong class="text-theme-primary">Teacher ID | Password | Full Name | Sex | Subjects | Role | Grade Level | Section</strong></p>
+      <textarea id="adm-tch-paste-area" rows="8" placeholder="TCH-001&#9;pass123&#9;Dela Cruz, Juan&#9;Male&#9;MATH&#9;Subject Teacher &amp; Adviser&#9;Grade 8&#9;Strawberry" class="portal-input w-full rounded-xl p-3 text-xs font-mono"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-adm-add-teacher-sheet')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" onclick="savePastedTeachers()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Save Teachers</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD STUDENTS PASTE MODAL -->
+  <div id="modal-adm-add-student-sheet" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-4xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Add Students (Paste from Excel)</h3>
+        <button type="button" onclick="closeModal('modal-adm-add-student-sheet')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-theme-muted">Paste tab-separated rows: <strong class="text-theme-primary">Student ID | Password | Full Name | Sex | Grade Level | Section</strong></p>
+      <textarea id="adm-stu-paste-area" rows="8" placeholder="STU-001&#9;pass123&#9;Santos, Maria&#9;Female&#9;Grade 8&#9;Strawberry" class="portal-input w-full rounded-xl p-3 text-xs font-mono"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-adm-add-student-sheet')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" onclick="savePastedStudents()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Save Students</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SECTION MODAL -->
+  <div id="modal-adm-quick-section" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Create Grade Level &amp; Section</h3>
+        <button type="button" onclick="closeModal('modal-adm-quick-section')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveAdminQuickSection(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Grade Level</label>
+          <select id="adm-sec-grade" class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold">
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Section Name</label>
+          <input type="text" id="adm-sec-name" required placeholder="e.g., Strawberry" class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">Class Adviser (Optional)</label>
+          <select id="adm-sec-adviser" class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm"></select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-adm-quick-section')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="submit" class="portal-btn-primary px-5 py-2 rounded-xl text-xs font-bold">Create Section</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE SECTION MODAL -->
+  <div id="modal-adm-delete-section" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Confirm Section Deletion</h3>
+        <button type="button" onclick="closeModal('modal-adm-delete-section')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 rounded-2xl text-xs space-y-2" style="background:var(--danger-soft);color:var(--danger-text);">
+        <p class="font-bold text-sm" id="adm-del-sec-title">Delete Section?</p>
+        <p id="adm-del-sec-details"></p>
+      </div>
+      <input type="hidden" id="adm-del-sec-key" />
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-adm-delete-section')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" onclick="confirmDeleteSection()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Yes, Delete Section</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE ACCOUNT MODAL -->
+  <div id="modal-adm-confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Confirm Permanent Deletion</h3>
+        <button type="button" onclick="closeModal('modal-adm-confirm-delete')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p id="adm-del-acc-body" class="text-xs text-theme-secondary">This permanently removes the account from the portal and database.</p>
+      <input type="hidden" id="adm-del-acc-type" />
+      <input type="hidden" id="adm-del-acc-doc-id" />
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-adm-confirm-delete')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+        <button type="button" onclick="executeConfirmedAdminDelete()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Confirm &amp; Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER/ADVISER PASTE GRID MODAL -->
+  <div id="modal-teacher-paste-grid" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-theme-primary">Copy-Paste Grades from Excel</h3>
+          <span id="gsheet-scope-badge" class="text-xs font-bold text-indigo-500"></span>
+        </div>
+        <button type="button" onclick="closeModal('modal-teacher-paste-grid')" class="p-2 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="gsheet-scroll-container" tabindex="0" onpaste="handleTeacherSheetContainerPaste(event)" class="flex-1 overflow-auto">
+        <table class="w-full text-xs gsheet-table">
+          <thead id="gsheet-thead" class="sticky top-0 z-10"></thead>
+          <tbody id="gsheet-tbody"></tbody>
+        </table>
+      </div>
+      <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+        <span id="gsheet-paste-status" class="text-xs text-theme-muted">Click any cell and press Ctrl+V / Cmd+V</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('modal-teacher-paste-grid')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="button" onclick="saveTeacherPasteGrid()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Save Grid Grades</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT BREAKDOWN MODAL -->
+  <div id="modal-stu-breakdown" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-6 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <div>
+          <h3 id="stu-modal-subject" class="text-lg font-extrabold text-theme-primary">Subject Breakdown</h3>
+          <p id="stu-modal-meta" class="text-xs text-theme-muted mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal('modal-stu-breakdown')" class="p-2 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="stu-modal-body" class="p-6 overflow-y-auto flex-1"></div>
+      <div class="p-4 border-t border-[var(--border-subtle)] flex justify-end">
+        <button type="button" onclick="closeModal('modal-stu-breakdown')" class="portal-btn-primary px-5 py-2 rounded-xl text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER CHANGE PASSWORD MODAL -->
+  <div id="modal-tch-credentials" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Change Password</h3>
+        <button type="button" onclick="closeModal('modal-tch-credentials')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveTeacherOwnCredentials(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">New Password (min 6 chars)</label>
+          <input type="password" id="tch-cred-pass" minlength="6" required class="portal-input w-full rounded-xl px-3.5 py-2 text-sm font-mono" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-tch-credentials')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="submit" class="portal-btn-primary px-5 py-2 rounded-xl text-xs font-bold">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STUDENT CHANGE PASSWORD MODAL -->
+  <div id="modal-stu-password" class="fixed inset-0 z-50 hidden items-center justify-center portal-modal-backdrop p-4">
+    <div class="portal-modal-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-theme-primary">Change Student Password</h3>
+        <button type="button" onclick="closeModal('modal-stu-password')" class="p-1.5 rounded-xl text-theme-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveStudentPassword(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase text-theme-muted mb-1">New Password (min 6 chars)</label>
+          <input type="password" id="stu-new-pass-input" minlength="6" required class="portal-input w-full rounded-xl px-3.5 py-2 text-sm font-mono" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-stu-password')" class="portal-btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Cancel</button>
+          <button type="submit" class="portal-btn-primary px-5 py-2 rounded-xl text-xs font-bold">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Single unified secured backend URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCB9C6zbxiCnmzY6XUGUF5ujY-n8oS4HJ0f4Hx8GL_UvjLllYCrH3fkQ7tjmCTM3ro/exec";
+    const STORAGE_KEY = 'ljnhs_edugrade_portal_state_v2';
+    const SESSION_STORAGE_KEY = 'ljnhs_edugrade_active_session_v2';
+    const THEME_STORAGE_KEY = 'ljnhs_edugrade_theme_mode_v1';
+    const GRADE_LEVELS = ['Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+    const PRESET_SUBJECTS = ['FILIPINO', 'ENGLISH', 'MATH', 'SCIENCE', 'ARAL PAN', 'VAL ED', 'TLE', 'MAPEH'];
+
+    let portalState = createDefaultPortalState();
+    let currentSession = null;
+    let pendingSignInRole = 'student';
+    let studentSelectedTerm = 'Term 1';
+    let teacherSelectedGrade = 'Grade 7';
+    let teacherSelectedSection = '';
+    let teacherSelectedTerm = 'Term 1';
+    let teacherPasteGridState = [];
+    let teacherPasteActivePos = { row: 0, col: 0 };
+    let activePasteGridContext = 'teacher';
+    let adviserSelectedSectionKey = '';
+    let adviserSelectedTerm = 'Term 1';
+    let adviserSelectedSubjectFilter = 'ALL';
+    let adminFilterGrade = 'ALL';
+    let adminFilterSection = 'ALL';
+    let adminTeacherFilterGrade = 'ALL';
+
+    function createDefaultPortalState() {
+      return {
+        updatedAt: Date.now(),
+        branding: {
+          portalName: 'LJNHS EduGrade Portal',
+          portalSubtitle: 'Lopez Jaena National High School • Murcia, Negros Occidental',
+          welcomeTitle: 'Welcome to LJNHS EduGrade Portal',
+          welcomeSubtitle: 'Lopez Jaena National High School, Murcia, Negros Occidental • Official digital academic grade status portal.'
+        },
+        admins: [],
+        teachers: [],
+        sections: [],
+        students: [],
+        teacherItemCounts: {},
+        advisorySubjectAssignments: {}
+      };
+    }
+
+    function getAuthToken() {
+      if (currentSession && currentSession.token) return currentSession.token;
+      try {
+        const raw = sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.token) return parsed.token;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function parseSheetJsonResponse(rawText) {
+      if (!rawText) return null;
+      const trimmed = String(rawText).trim();
+      try {
+        return JSON.parse(trimmed);
+      } catch (e) {
+        const start = trimmed.indexOf('{');
+        const end = trimmed.lastIndexOf('}');
+        if (start !== -1 && end !== -1 && end > start) {
+          try { return JSON.parse(trimmed.slice(start, end + 1)); } catch (e2) {}
+        }
+      }
+      return null;
+    }
+
+    async function postAuthedSheet(bodyObj = {}) {
+      const token = getAuthToken();
+      const payload = Object.assign({}, bodyObj, token ? { token } : {});
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      return parseSheetJsonResponse(text);
+    }
+
+    // Strip any password fields before storing state locally
+    function stripPasswordsFromState(state) {
+      return {
+        ...state,
+        admins: (state.admins || []).map(({ password, ...rest }) => rest),
+        teachers: (state.teachers || []).map(({ currentPassword, defaultPassword, ...rest }) => rest),
+        students: (state.students || []).map(({ currentPassword, defaultPassword, ...rest }) => rest)
+      };
+    }
+
+    function saveState() {
+      portalState.updatedAt = Date.now();
+      const sanitized = JSON.stringify(stripPasswordsFromState(portalState));
+      try { localStorage.setItem(STORAGE_KEY, sanitized); } catch (e) {}
+      try { sessionStorage.setItem(STORAGE_KEY, sanitized); } catch (e) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          portalState = { ...createDefaultPortalState(), ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        portalState = createDefaultPortalState();
+      }
+      applyBranding();
+    }
+
+    function persistActiveSession(sessionObj) {
+      currentSession = sessionObj || null;
+      try {
+        if (currentSession) {
+          const raw = JSON.stringify(currentSession);
+          sessionStorage.setItem(SESSION_STORAGE_KEY, raw);
+          if (!currentSession.isMainAdmin) localStorage.setItem(SESSION_STORAGE_KEY, raw);
+        } else {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function restorePersistedSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.token && parsed.userId && parsed.role) {
+            currentSession = parsed;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function setThemeMode(mode) {
+      const m = ['light', 'dark', 'system'].includes(mode) ? mode : 'system';
+      try { localStorage.setItem(THEME_STORAGE_KEY, m); } catch (e) {}
+      const eff = m === 'system'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : m;
+      document.documentElement.setAttribute('data-theme-mode', m);
+      document.documentElement.setAttribute('data-theme', eff);
+      ['light', 'dark', 'system'].forEach((k) => {
+        const btn = document.getElementById(`theme-mode-${k}`);
+        if (!btn) return;
+        btn.style.backgroundColor = k === m ? 'var(--accent-primary)' : 'transparent';
+        btn.style.color = k === m ? '#fff' : 'var(--text-secondary)';
+      });
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      if (!c) return;
+      const palette = {
+        success: ['var(--success-soft)', 'var(--success-text)', '#10b981'],
+        warning: ['var(--warning-soft)', 'var(--warning-text)', '#f59e0b'],
+        error: ['var(--danger-soft)', 'var(--danger-text)', '#f43f5e'],
+        info: ['var(--accent-soft)', 'var(--accent-soft-text)', '#6366f1']
+      };
+      const [bg, fg, border] = palette[type] || palette.info;
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto rounded-2xl px-4 py-3 text-xs font-bold shadow-lg border';
+      el.style.cssText = `background:${bg};color:${fg};border-color:${border}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function escapeHtml(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (ch) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])
+      );
+    }
+
+    function sortByNameAZ(arr) {
+      return [...(arr || [])].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }));
+    }
+
+    function generateDocId(p = 'doc') {
+      return `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function makeSectionKey(g, s) {
+      return g && s ? `${String(g).trim()}::${String(s).trim()}` : '';
+    }
+
+    function parseSectionKey(k) {
+      const parts = String(k || '').split('::');
+      return { gradeLevel: (parts[0] || '').trim(), sectionName: (parts.slice(1).join('::') || '').trim() };
+    }
+
+    function normalizeSubjectNameKey(s) {
+      return String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
+    }
+
+    function normalizeSubjects(raw, fallback = '') {
+      const list = [];
+      const add = (v) => {
+        const clean = String(v || '').trim();
+        if (clean && list.length < 5 && !list.some((x) => x.toLowerCase() === clean.toLowerCase())) list.push(clean);
+      };
+      if (Array.isArray(raw)) raw.forEach(add);
+      else if (typeof raw === 'string') raw.split(/[,;|/]+/).forEach(add);
+      if (fallback) String(fallback).split(/[,;|/]+/).forEach(add);
+      return list;
+    }
+
+    function getTeacherSubjects(tch) {
+      const list = normalizeSubjects(tch && tch.subjects, tch && tch.subject);
+      return list.length ? list : ['General Subject'];
+    }
+
+    function getTeacherByDocId(id) {
+      return portalState.teachers.find((t) => t && t.docId === id) || null;
+    }
+
+    function ensureSectionExists(g, s, adviserDocId = '') {
+      if (!g || !s) return null;
+      let sec = portalState.sections.find((x) => x.gradeLevel.toLowerCase() === g.toLowerCase() && x.sectionName.toLowerCase() === s.toLowerCase());
+      if (!sec) {
+        sec = { docId: generateDocId('sec'), gradeLevel: g, sectionName: s, adviserDocId };
+        portalState.sections.push(sec);
+      } else if (adviserDocId) sec.adviserDocId = adviserDocId;
+      return sec;
+    }
+
+    function applyBranding() {
+      const b = portalState.branding;
+      document.getElementById('doc-page-title').textContent = `${b.portalName} — ${b.portalSubtitle}`;
+      document.getElementById('brand-portal-name').textContent = b.portalName;
+      document.getElementById('brand-portal-subtitle').textContent = b.portalSubtitle;
+      document.getElementById('landing-welcome-title').textContent = b.welcomeTitle;
+      document.getElementById('landing-welcome-subtitle').textContent = b.welcomeSubtitle;
+      document.getElementById('footer-brand-label').textContent = b.portalName;
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); if (window.lucide) lucide.createIcons(); }
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function showView(viewKey) {
+      ['landing', 'student', 'teacher', 'adviser', 'admin'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewKey);
+      });
+      const nav = document.getElementById('nav-user-controls');
+      if (nav) {
+        if (currentSession && viewKey !== 'landing') {
+          nav.classList.remove('hidden'); nav.classList.add('flex');
+          document.getElementById('nav-user-name').textContent = currentSession.name || currentSession.userId;
+          document.getElementById('nav-user-role').textContent = currentSession.roleLabel || currentSession.role;
+        } else {
+          nav.classList.add('hidden'); nav.classList.remove('flex');
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleBrandClick() {
+      if (currentSession) renderCurrentPortalView();
+      else showView('landing');
+    }
+
+    async function logout() {
+      try { await postAuthedSheet({ action: 'logout' }); } catch (e) {}
+      persistActiveSession(null);
+      showView('landing');
+      showToast('Signed out securely.', 'info');
+    }
+
+    function openRoleSignInModal(roleKey) {
+      pendingSignInRole = roleKey;
+      const meta = {
+        student: ['Student', 'Student Portal Sign In', 'Student ID', 'Enter your Student ID and Password.'],
+        teacher: ['Teacher', 'Teacher Portal Sign In', 'Teacher ID', 'Enter your Teacher ID and Password.'],
+        adviser: ['Adviser', 'Adviser Portal Sign In', 'Adviser ID', 'Enter your Adviser ID and Password.'],
+        admin: ['Administrator', 'Administrator Sign In', 'Admin ID', 'Enter your Admin ID and Password.']
+      }[roleKey] || ['User', 'Sign In', 'User ID', ''];
+      document.getElementById('signin-role-tag').textContent = meta[0];
+      document.getElementById('signin-modal-title').textContent = meta[1];
+      document.getElementById('signin-id-label').textContent = meta[2];
+      document.getElementById('signin-helper-note').textContent = meta[3];
+      document.getElementById('loginUserId').value = '';
+      const pass = document.getElementById('loginPassword');
+      pass.value = ''; pass.type = 'password';
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      openModal('modal-signin');
+    }
+
+    function toggleLoginPasswordVisibility() {
+      const inp = document.getElementById('loginPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    // Unified server-side authentication via SCRIPT_URL
+    async function submitRoleSignIn(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('loginErrorMsg');
+      const btn = document.getElementById('loginSubmitBtn');
+      const userId = document.getElementById('loginUserId').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      errEl.classList.add('hidden');
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verify_login', userId, password, role: pendingSignInRole })
+        });
+        const data = parseSheetJsonResponse(await res.text());
+        if (!data || data.status !== 'success' || !data.token) {
+          errEl.textContent = (data && data.message) || 'Invalid ID or Password.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const roleLower = String(data.role || '').toLowerCase();
+        const isAdmin = Boolean(data.isMainAdmin) || roleLower.includes('admin') || roleLower.includes('principal');
+        const isTeacherOrAdv = roleLower.includes('teacher') || roleLower.includes('adviser') || roleLower.includes('advisor');
+        const isStudent = roleLower.includes('student');
+
+        if (pendingSignInRole === 'admin' && !isAdmin) throw new Error('Account is not an Administrator.');
+        if ((pendingSignInRole === 'teacher' || pendingSignInRole === 'adviser') && !isTeacherOrAdv) throw new Error('Account is not a Teacher/Adviser.');
+        if (pendingSignInRole === 'student' && !isStudent) throw new Error('Account is not a Student.');
+
+        persistActiveSession({
+          role: pendingSignInRole,
+          userId: data.userId,
+          name: data.name || data.userId,
+          roleLabel: data.isMainAdmin ? 'Main Administrator' : data.role,
+          isMainAdmin: Boolean(data.isMainAdmin),
+          token: data.token
+        });
+
+        await Promise.allSettled([
+          hydrateAccountsFromGoogleSheet(),
+          hydrateSubjectTeachersFromGoogleSheet(),
+          hydrateGradesFromGoogleSheet()
+        ]);
+
+        // Ensure current user record exists in memory
+        if (pendingSignInRole === 'student') {
+          let stu = portalState.students.find((s) => s.studentId === data.userId);
+          if (!stu) {
+            stu = {
+              docId: generateDocId('stu'),
+              studentId: data.userId,
+              name: data.name || data.userId,
+              sex: data.sex || 'Male',
+              gradeLevel: data.gradeLevel || 'Grade 7',
+              sectionName: data.sectionName || 'General',
+              grades: {}
+            };
+            portalState.students.push(stu);
+          }
+          currentSession.docId = stu.docId;
+        } else if (pendingSignInRole === 'teacher' || pendingSignInRole === 'adviser') {
+          let tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === data.userId);
+          if (!tch) {
+            const subs = normalizeSubjects(data.subject, '');
+            tch = {
+              docId: generateDocId('tch'),
+              defaultId: data.userId,
+              currentId: data.userId,
+              name: data.name || data.userId,
+              sex: data.sex || 'Male',
+              subject: subs[0] || 'General Subject',
+              subjects: subs.length ? subs : ['General Subject'],
+              role: data.role,
+              advisorySectionKey: makeSectionKey(data.gradeLevel, data.sectionName)
+            };
+            portalState.teachers.push(tch);
+          }
+          currentSession.docId = tch.docId;
+        }
+
+        saveState();
+        closeModal('modal-signin');
+        renderCurrentPortalView();
+        showToast(`Welcome, ${currentSession.name}!`, 'success');
+      } catch (e) {
+        errEl.textContent = e.message || 'Could not reach server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.textContent = 'Sign In';
+        btn.disabled = false;
+      }
+    }
+
+    async function hydrateAccountsFromGoogleSheet() {
+      const data = await postAuthedSheet({ action: 'list_users' });
+      if (!data || data.status !== 'success' || !Array.isArray(data.users)) return;
+
+      const admins = [], teachers = [], students = [];
+      data.users.forEach((u) => {
+        const uid = String(u.userId || '').trim();
+        if (!uid) return;
+        const r = String(u.role || '').toLowerCase();
+        if (uid === 'SerrPrinz' || r.includes('admin') || r.includes('principal') || r.includes('coordinator')) {
+          admins.push({
+            docId: generateDocId('adm'),
+            adminId: uid,
+            name: u.name || uid,
+            adminRole: u.role || 'Administrator',
+            isMainAdmin: uid === 'SerrPrinz' || r === 'main administrator'
+          });
+        } else if (r.includes('teacher') || r.includes('adviser') || r.includes('advisor')) {
+          const existing = portalState.teachers.find((t) => (t.currentId || t.defaultId) === uid);
+          const docId = existing ? existing.docId : generateDocId('tch');
+          const subs = normalizeSubjects(u.subject, '');
+          const secKey = makeSectionKey(u.gradeLevel, u.sectionName);
+          teachers.push({
+            docId,
+            defaultId: uid,
+            currentId: uid,
+            name: u.name || uid,
+            sex: u.sex || 'Male',
+            subject: subs[0] || 'General Subject',
+            subjects: subs.length ? subs : ['General Subject'],
+            role: u.role,
+            advisorySectionKey: secKey
+          });
+          if (u.gradeLevel && u.sectionName) ensureSectionExists(u.gradeLevel, u.sectionName, docId);
+        } else if (r.includes('student')) {
+          const existing = portalState.students.find((s) => s.studentId === uid);
+          students.push({
+            docId: existing ? existing.docId : generateDocId('stu'),
+            studentId: uid,
+            name: u.name || uid,
+            sex: u.sex || 'Male',
+            gradeLevel: u.gradeLevel || 'Grade 7',
+            sectionName: u.sectionName || 'General',
+            grades: existing ? (existing.grades || {}) : {}
+          });
+          if (u.gradeLevel && u.sectionName) ensureSectionExists(u.gradeLevel, u.sectionName);
+        }
+      });
+
+      portalState.admins = admins;
+      portalState.teachers = teachers;
+      portalState.students = students;
+    }
+
+    async function hydrateSubjectTeachersFromGoogleSheet() {
+      const data = await postAuthedSheet({ action: 'list_subject_teachers' });
+      if (!data || data.status !== 'success' || !Array.isArray(data.assignments)) return;
+      portalState.advisorySubjectAssignments = {};
+      data.assignments.forEach((item) => {
+        const secKey = makeSectionKey(item.gradeLevel, item.sectionName);
+        const subKey = normalizeSubjectNameKey(item.subject);
+        if (!secKey || !subKey) return;
+        if (!portalState.advisorySubjectAssignments[secKey]) portalState.advisorySubjectAssignments[secKey] = {};
+        if (String(item.teacherId).toUpperCase() === 'N/A') {
+          portalState.advisorySubjectAssignments[secKey][subKey] = 'N/A';
+        } else {
+          const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === item.teacherId);
+          if (tch) portalState.advisorySubjectAssignments[secKey][subKey] = tch.docId;
+        }
+      });
+    }
+
+    async function hydrateGradesFromGoogleSheet() {
+      const data = await postAuthedSheet({ action: 'list_grades' });
+      if (!data || data.status !== 'success' || !Array.isArray(data.grades)) return;
+      data.grades.forEach((g) => {
+        const stu = portalState.students.find((s) => s.studentId === g.studentId);
+        if (!stu) return;
+        const subKey = normalizeSubjectNameKey(g.subject);
+        const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === g.teacherId);
+        const bucketKey = `${tch ? tch.docId : g.teacherId}::${subKey}`;
+        if (!stu.grades) stu.grades = {};
+        if (!stu.grades[g.term]) stu.grades[g.term] = {};
+        stu.grades[g.term][bucketKey] = {
+          wwItems: g.wwItems || [],
+          ptItems: g.ptItems || [],
+          stItems: g.stItems || [],
+          termExam: g.termExam || '',
+          finalGrade: g.finalGrade || ''
+        };
+      });
+    }
+
+    function renderCurrentPortalView() {
+      if (!currentSession) return showView('landing');
+      showView(currentSession.role);
+      if (currentSession.role === 'student') renderStudentPortal();
+      else if (currentSession.role === 'teacher') renderTeacherPortal();
+      else if (currentSession.role === 'adviser') renderAdviserPortal();
+      else if (currentSession.role === 'admin') renderAdminPortal();
+    }
+
+    // --- PASSWORD MANAGEMENT (Routed to secured backend endpoints) ---
+    function openStudentPasswordModal() {
+      document.getElementById('stu-new-pass-input').value = '';
+      openModal('modal-stu-password');
+    }
+    async function saveStudentPassword(e) {
+      e.preventDefault();
+      const newPassword = document.getElementById('stu-new-pass-input').value.trim();
+      const res = await postAuthedSheet({ action: 'change_own_password', newPassword });
+      if (res && res.status === 'success') {
+        closeModal('modal-stu-password');
+        showToast('Password updated securely.', 'success');
+      } else {
+        showToast((res && res.message) || 'Failed to update password.', 'error');
+      }
+    }
+
+    function openTeacherCredentialsModal() {
+      document.getElementById('tch-cred-pass').value = '';
+      openModal('modal-tch-credentials');
+    }
+    async function saveTeacherOwnCredentials(e) {
+      e.preventDefault();
+      const newPassword = document.getElementById('tch-cred-pass').value.trim();
+      const res = await postAuthedSheet({ action: 'change_own_password', newPassword });
+      if (res && res.status === 'success') {
+        closeModal('modal-tch-credentials');
+        showToast('Password updated securely.', 'success');
+      } else {
+        showToast((res && res.message) || 'Failed to update password.', 'error');
+      }
+    }
+
+    async function handleAdminResetPassword(userId) {
+      if (!userId || !confirm(`Reset password for ${userId} to default?`)) return;
+      const res = await postAuthedSheet({ action: 'reset_password', userId });
+      if (res && (res.status === 'success' || res.ok)) {
+        showToast(res.message || `Password reset for ${userId}.`, 'success');
+      } else {
+        showToast((res && res.message) || 'Failed to reset password.', 'error');
+      }
+    }
+
+    // --- HELPERS FOR GRADES & SECTIONS ---
+    function getSectionSubjectAssignments(g, s) {
+      return (portalState.advisorySubjectAssignments && portalState.advisorySubjectAssignments[makeSectionKey(g, s)]) || {};
+    }
+    function getPreSelectedTeachersForSection(g, s) {
+      const map = getSectionSubjectAssignments(g, s);
+      return Object.entries(map)
+        .filter(([, val]) => val && String(val).toUpperCase() !== 'N/A')
+        .map(([subKey, docId]) => {
+          const tch = getTeacherByDocId(docId);
+          return tch ? { ...tch, subject: subKey } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.subject.localeCompare(b.subject));
+    }
+    function getTeacherItemCounts(tchId, g, s, term) {
+      const existing = portalState.teacherItemCounts[`${tchId}::${g}::${s}::${term}`];
+      return {
+        wwCount: existing ? Math.max(1, Math.min(10, Number(existing.wwCount) || 1)) : 1,
+        ptCount: existing ? Math.max(1, Math.min(10, Number(existing.ptCount) || 1)) : 1,
+        stCount: existing ? Math.max(1, Math.min(3, Number(existing.stCount) || 1)) : 1
+      };
+    }
+    function getGradeEntry(stu, term, tch) {
+      const subKey = normalizeSubjectNameKey(tch.subject);
+      const key = `${tch.docId}::${subKey}`;
+      return (stu.grades && stu.grades[term] && stu.grades[term][key]) || { wwItems: [], ptItems: [], stItems: [], termExam: '', finalGrade: '' };
+    }
+    function setGradeEntry(stu, term, tch, entry) {
+      const subKey = normalizeSubjectNameKey(tch.subject);
+      const key = `${tch.docId}::${subKey}`;
+      if (!stu.grades) stu.grades = {};
+      if (!stu.grades[term]) stu.grades[term] = {};
+      stu.grades[term][key] = entry;
+    }
+
+    // --- STUDENT PORTAL ---
+    function renderStudentPortal() {
+      const stu = portalState.students.find((s) => s.studentId === currentSession.userId);
+      if (!stu) return;
+      document.getElementById('stu-welcome-name').textContent = stu.name;
+      document.getElementById('stu-own-id').textContent = stu.studentId;
+      document.getElementById('stu-welcome-sex').textContent = stu.sex || 'Male';
+      document.getElementById('stu-welcome-section').textContent = `${stu.gradeLevel} — ${stu.sectionName}`;
+      document.getElementById('stu-welcome-term').textContent = studentSelectedTerm;
+      document.getElementById('stu-table-term-label').textContent = studentSelectedTerm;
+
+      const subjects = getPreSelectedTeachersForSection(stu.gradeLevel, stu.sectionName);
+      let submitted = 0; const nums = [];
+      const tbody = document.getElementById('stu-grades-tbody');
+      const thead = document.getElementById('stu-grades-thead');
+      thead.innerHTML = `<tr><th class="py-3 px-5 font-bold uppercase">Subject</th><th class="py-3 px-4 font-bold uppercase">Teacher</th><th class="py-3 px-3 font-bold uppercase text-center">Term Exam</th><th class="py-3 px-4 font-bold uppercase text-center">Final Grade</th><th class="py-3 px-4 font-bold uppercase text-center">Status</th><th class="py-3 px-5 font-bold uppercase text-right">Details</th></tr>`;
+      tbody.innerHTML = subjects.length === 0
+        ? `<tr><td colspan="6" class="py-8 text-center text-theme-muted">No subjects configured yet.</td></tr>`
+        : subjects.map((tch) => {
+            const e = getGradeEntry(stu, studentSelectedTerm, tch);
+            const hasFinal = String(e.finalGrade || '').trim() !== '';
+            if (hasFinal) { submitted++; const n = parseFloat(e.finalGrade); if (!isNaN(n)) nums.push(n); }
+            return `<tr>
+              <td class="py-3.5 px-5 font-bold text-theme-primary">${escapeHtml(tch.subject)}</td>
+              <td class="py-3.5 px-4 text-theme-secondary">${escapeHtml(tch.name)}</td>
+              <td class="py-3.5 px-3 text-center font-mono">${escapeHtml(e.termExam || '—')}</td>
+              <td class="py-3.5 px-4 text-center font-mono font-extrabold ${hasFinal ? 'text-emerald-500' : 'text-theme-muted'}">${escapeHtml(e.finalGrade || 'Pending')}</td>
+              <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="${hasFinal ? 'background:var(--success-soft);color:var(--success-text)' : 'background:var(--warning-soft);color:var(--warning-text)'}">${hasFinal ? 'Submitted' : 'Pending'}</span></td>
+              <td class="py-3.5 px-5 text-right"><button type="button" onclick="openStudentBreakdownModal('${escapeHtml(tch.docId)}','${escapeHtml(tch.subject)}')" class="portal-btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-bold">View</button></td>
+            </tr>`;
+          }).join('');
+
+      const total = subjects.length;
+      const pct = total ? Math.round((submitted / total) * 100) : 0;
+      document.getElementById('stu-stat-total').textContent = total;
+      document.getElementById('stu-stat-encoded').textContent = submitted;
+      document.getElementById('stu-stat-pending').textContent = Math.max(0, total - submitted);
+      document.getElementById('stu-completeness-badge').textContent = `${pct}%`;
+      document.getElementById('stu-completeness-pct').textContent = `${pct}%`;
+      document.getElementById('stu-completeness-fraction').textContent = `(${submitted} of ${total} submitted)`;
+      document.getElementById('stu-completeness-bar').style.width = `${pct}%`;
+      document.getElementById('stu-term-average-grade').textContent = nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2) : '—';
+      document.getElementById('stu-completeness-note').textContent = `${submitted} of ${total} subject grade(s) submitted for ${studentSelectedTerm}.`;
+    }
+    function handleStudentTermChange(t) { studentSelectedTerm = t; renderStudentPortal(); }
+    function openStudentBreakdownModal(tchId, sub) {
+      const stu = portalState.students.find((s) => s.studentId === currentSession.userId);
+      const tch = getTeacherByDocId(tchId);
+      if (!stu || !tch) return;
+      const e = getGradeEntry(stu, studentSelectedTerm, { ...tch, subject: sub });
+      document.getElementById('stu-modal-subject').textContent = `${sub} — Breakdown`;
+      document.getElementById('stu-modal-meta').textContent = `Teacher: ${tch.name} • ${studentSelectedTerm}`;
+      document.getElementById('stu-modal-body').innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div><strong>Written Works:</strong> ${(e.wwItems || []).join(', ') || '—'}</div>
+          <div><strong>Performance Tasks:</strong> ${(e.ptItems || []).join(', ') || '—'}</div>
+          <div><strong>Summative Tests:</strong> ${(e.stItems || []).join(', ') || '—'}</div>
+          <div><strong>Term Exam:</strong> ${escapeHtml(e.termExam || '—')}</div>
+          <div><strong>Final Grade:</strong> <span class="font-bold text-emerald-500">${escapeHtml(e.finalGrade || 'Pending')}</span></div>
+        </div>`;
+      openModal('modal-stu-breakdown');
+    }
+
+    // --- TEACHER PORTAL ---
+    function getTeacherAssignedSections(tchDocId) {
+      const res = [];
+      Object.entries(portalState.advisorySubjectAssignments || {}).forEach(([secKey, subMap]) => {
+        if (Object.values(subMap).includes(tchDocId)) {
+          const p = parseSectionKey(secKey);
+          if (p.gradeLevel && p.sectionName) res.push(p);
+        }
+      });
+      return res;
+    }
+
+    function renderTeacherPortal() {
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      document.getElementById('tch-welcome-name').textContent = tch.name;
+      document.getElementById('tch-role-badge').textContent = tch.role || 'Subject Teacher';
+      document.getElementById('tch-own-id').textContent = tch.currentId || tch.defaultId;
+      document.getElementById('tch-welcome-subject').textContent = getTeacherSubjects(tch).join(', ');
+
+      const assigned = getTeacherAssignedSections(tch.docId);
+      const grades = [...new Set(assigned.map((a) => a.gradeLevel))];
+      const gSel = document.getElementById('tch-grade-select');
+      gSel.innerHTML = grades.length ? grades.map((g) => `<option value="${g}">${g}</option>`).join('') : `<option value="">No Assigned Grade</option>`;
+      if (!grades.includes(teacherSelectedGrade)) teacherSelectedGrade = grades[0] || '';
+      gSel.value = teacherSelectedGrade;
+
+      const secs = assigned.filter((a) => a.gradeLevel === teacherSelectedGrade).map((a) => a.sectionName);
+      const sSel = document.getElementById('tch-section-select');
+      sSel.innerHTML = secs.length ? secs.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('') : `<option value="">No Section</option>`;
+      if (!secs.includes(teacherSelectedSection)) teacherSelectedSection = secs[0] || '';
+      sSel.value = teacherSelectedSection;
+
+      const counts = getTeacherItemCounts(tch.docId, teacherSelectedGrade, teacherSelectedSection, teacherSelectedTerm);
+      ['ww', 'pt', 'st'].forEach((p) => {
+        const max = p === 'st' ? 3 : 10;
+        const el = document.getElementById(`tch-${p}-count`);
+        el.innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+        el.value = counts[`${p}Count`];
+      });
+      renderTeacherGradebookTable();
+    }
+    function handleTeacherGradeChange(g) { teacherSelectedGrade = g; renderTeacherPortal(); }
+    function handleTeacherSectionChange(s) { teacherSelectedSection = s; renderTeacherGradebookTable(); }
+    function handleTeacherTermChange(t) { teacherSelectedTerm = t; renderTeacherPortal(); }
+    function updateTeacherItemCount(field, val) {
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      const key = `${tch.docId}::${teacherSelectedGrade}::${teacherSelectedSection}::${teacherSelectedTerm}`;
+      const cur = getTeacherItemCounts(tch.docId, teacherSelectedGrade, teacherSelectedSection, teacherSelectedTerm);
+      cur[field] = Number(val) || 1;
+      portalState.teacherItemCounts[key] = cur;
+      saveState();
+      renderTeacherGradebookTable();
+    }
+
+    function renderTeacherGradebookTable() {
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      const counts = getTeacherItemCounts(tch.docId, teacherSelectedGrade, teacherSelectedSection, teacherSelectedTerm);
+      const search = (document.getElementById('tch-search-student').value || '').toLowerCase();
+      const all = portalState.students.filter((s) => s.gradeLevel === teacherSelectedGrade && s.sectionName === teacherSelectedSection);
+      const filtered = all.filter((s) => !search || s.name.toLowerCase().includes(search) || s.studentId.toLowerCase().includes(search));
+
+      document.getElementById('tch-roster-count-badge').textContent = `${all.length} students`;
+      document.getElementById('tch-gradebook-title').textContent = `${tch.subject} — ${teacherSelectedGrade} ${teacherSelectedSection} (${teacherSelectedTerm})`;
+
+      const wwH = Array.from({ length: counts.wwCount }, (_, i) => `<th class="py-3 px-1.5 text-center">WW${i + 1}</th>`).join('');
+      const ptH = Array.from({ length: counts.ptCount }, (_, i) => `<th class="py-3 px-1.5 text-center">PT${i + 1}</th>`).join('');
+      const stH = Array.from({ length: counts.stCount }, (_, i) => `<th class="py-3 px-1.5 text-center">ST${i + 1}</th>`).join('');
+      document.getElementById('tch-gradebook-thead').innerHTML = `<tr><th class="py-3 px-5">Student Name</th>${wwH}${ptH}${stH}<th class="py-3 px-2 text-center">Term Exam</th><th class="py-3 px-3 text-center">Final Grade</th></tr>`;
+
+      let encoded = 0;
+      const tbody = document.getElementById('tch-gradebook-tbody');
+      tbody.innerHTML = '';
+      ['Male', 'Female'].forEach((sex) => {
+        const grp = sortByNameAZ(filtered.filter((s) => (s.sex || 'Male') === sex));
+        if (!grp.length) return;
+        tbody.innerHTML += `<tr><td colspan="${3 + counts.wwCount + counts.ptCount + counts.stCount}" class="py-1.5 px-5 font-bold uppercase text-[11px]" style="background:${sex === 'Male' ? 'var(--male-soft)' : 'var(--female-soft)'};color:${sex === 'Male' ? 'var(--male-text)' : 'var(--female-text)'}">${sex} (${grp.length})</td></tr>`;
+        grp.forEach((st) => {
+          const e = getGradeEntry(st, teacherSelectedTerm, tch);
+          if (String(e.finalGrade || '').trim()) encoded++;
+          const wwI = Array.from({ length: counts.wwCount }, (_, i) => `<td class="p-1 text-center"><input type="text" data-stu="${st.docId}" data-comp="ww" data-idx="${i}" value="${escapeHtml((e.wwItems && e.wwItems[i]) || '')}" class="portal-input w-12 text-center rounded px-1 py-1 text-xs font-mono"/></td>`).join('');
+          const ptI = Array.from({ length: counts.ptCount }, (_, i) => `<td class="p-1 text-center"><input type="text" data-stu="${st.docId}" data-comp="pt" data-idx="${i}" value="${escapeHtml((e.ptItems && e.ptItems[i]) || '')}" class="portal-input w-12 text-center rounded px-1 py-1 text-xs font-mono"/></td>`).join('');
+          const stI = Array.from({ length: counts.stCount }, (_, i) => `<td class="p-1 text-center"><input type="text" data-stu="${st.docId}" data-comp="st" data-idx="${i}" value="${escapeHtml((e.stItems && e.stItems[i]) || '')}" class="portal-input w-12 text-center rounded px-1 py-1 text-xs font-mono"/></td>`).join('');
+          tbody.innerHTML += `<tr><td class="py-2 px-5 font-bold">${escapeHtml(st.name)}</td>${wwI}${ptI}${stI}<td class="p-1 text-center"><input type="text" data-stu="${st.docId}" data-comp="termExam" value="${escapeHtml(e.termExam || '')}" class="portal-input w-16 text-center rounded px-1 py-1 text-xs font-mono"/></td><td class="p-1 text-center"><input type="text" data-stu="${st.docId}" data-comp="finalGrade" value="${escapeHtml(e.finalGrade || '')}" class="portal-input w-20 text-center rounded px-1 py-1 text-xs font-mono font-extrabold text-emerald-500"/></td></tr>`;
+        });
+      });
+      const pct = all.length ? Math.round((encoded / all.length) * 100) : 0;
+      document.getElementById('tch-completeness-badge').textContent = `${pct}%`;
+      document.getElementById('tch-completeness-pct').textContent = `${pct}%`;
+      document.getElementById('tch-completeness-fraction').textContent = `(${encoded} of ${all.length} final grades encoded)`;
+      document.getElementById('tch-completeness-bar').style.width = `${pct}%`;
+    }
+
+    async function saveTeacherGradebook() {
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      const counts = getTeacherItemCounts(tch.docId, teacherSelectedGrade, teacherSelectedSection, teacherSelectedTerm);
+      const roster = portalState.students.filter((s) => s.gradeLevel === teacherSelectedGrade && s.sectionName === teacherSelectedSection);
+      const gradesPayload = roster.map((stu) => {
+        const inputs = document.querySelectorAll(`#tch-gradebook-tbody input[data-stu="${stu.docId}"]`);
+        const entry = { wwItems: Array(counts.wwCount).fill(''), ptItems: Array(counts.ptCount).fill(''), stItems: Array(counts.stCount).fill(''), termExam: '', finalGrade: '' };
+        inputs.forEach((inp) => {
+          const c = inp.dataset.comp, idx = Number(inp.dataset.idx), v = inp.value.trim();
+          if (c === 'ww') entry.wwItems[idx] = v;
+          else if (c === 'pt') entry.ptItems[idx] = v;
+          else if (c === 'st') entry.stItems[idx] = v;
+          else entry[c] = v;
+        });
+        setGradeEntry(stu, teacherSelectedTerm, tch, entry);
+        return {
+          teacherId: tch.currentId || tch.defaultId,
+          teacherName: tch.name,
+          subject: normalizeSubjectNameKey(tch.subject),
+          gradeLevel: stu.gradeLevel,
+          sectionName: stu.sectionName,
+          term: teacherSelectedTerm,
+          studentId: stu.studentId,
+          studentName: stu.name,
+          wwCount: counts.wwCount, ptCount: counts.ptCount, stCount: counts.stCount,
+          ...entry
+        };
+      });
+      saveState();
+      const res = await postAuthedSheet({
+        action: 'sync_grades',
+        replaceScope: { teacherId: tch.currentId || tch.defaultId, subject: normalizeSubjectNameKey(tch.subject), gradeLevel: teacherSelectedGrade, sectionName: teacherSelectedSection, term: teacherSelectedTerm },
+        grades: gradesPayload
+      });
+      renderTeacherGradebookTable();
+      showToast(res && res.status === 'success' ? 'Grades saved to Google Sheets!' : 'Saved locally; sync failed.', res && res.status === 'success' ? 'success' : 'warning');
+    }
+
+    function openTeacherPasteGridModal() {
+      activePasteGridContext = 'teacher';
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      const counts = getTeacherItemCounts(tch.docId, teacherSelectedGrade, teacherSelectedSection, teacherSelectedTerm);
+      const roster = sortByNameAZ(portalState.students.filter((s) => s.gradeLevel === teacherSelectedGrade && s.sectionName === teacherSelectedSection));
+      teacherPasteGridState = roster.map((st) => {
+        const e = getGradeEntry(st, teacherSelectedTerm, tch);
+        return { docId: st.docId, studentId: st.studentId, name: st.name, wwItems: [...(e.wwItems || [])], ptItems: [...(e.ptItems || [])], stItems: [...(e.stItems || [])], termExam: e.termExam || '', finalGrade: e.finalGrade || '' };
+      });
+      document.getElementById('gsheet-scope-badge').textContent = `${tch.subject} • ${teacherSelectedGrade} ${teacherSelectedSection} • ${teacherSelectedTerm}`;
+      document.getElementById('gsheet-thead').innerHTML = `<tr><th class="p-2">ID</th><th class="p-2">Name</th><th class="p-2">Term Exam</th><th class="p-2">Final Grade</th></tr>`;
+      document.getElementById('gsheet-tbody').innerHTML = teacherPasteGridState.map((r, i) => `
+        <tr><td class="p-1.5 font-mono">${escapeHtml(r.studentId)}</td><td class="p-1.5 font-semibold">${escapeHtml(r.name)}</td>
+        <td class="p-0"><input type="text" data-row="${i}" data-col="0" value="${escapeHtml(r.termExam)}" oninput="teacherPasteGridState[${i}].termExam=this.value" class="gsheet-cell-input w-full p-1.5 text-center font-mono"/></td>
+        <td class="p-0"><input type="text" data-row="${i}" data-col="1" value="${escapeHtml(r.finalGrade)}" oninput="teacherPasteGridState[${i}].finalGrade=this.value" class="gsheet-cell-input w-full p-1.5 text-center font-mono font-bold text-emerald-500"/></td></tr>`).join('');
+      openModal('modal-teacher-paste-grid');
+    }
+
+    function handleTeacherSheetContainerPaste(event) {
+      const raw = (event.clipboardData || window.clipboardData)?.getData('text/plain');
+      if (!raw) return;
+      event.preventDefault();
+      const rows = raw.replace(/\r/g, '').split('\n').filter(Boolean).map((l) => l.split('\t').map((c) => c.trim()));
+      rows.forEach((r, i) => {
+        if (!teacherPasteGridState[i]) return;
+        if (r.length === 1) teacherPasteGridState[i].finalGrade = r[0];
+        else { teacherPasteGridState[i].termExam = r[0] || ''; teacherPasteGridState[i].finalGrade = r[1] || ''; }
+      });
+      openTeacherPasteGridModal();
+      document.getElementById('gsheet-paste-status').textContent = `Pasted ${rows.length} row(s). Click Save Grid Grades.`;
+    }
+
+    async function saveTeacherPasteGrid() {
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      teacherPasteGridState.forEach((r) => {
+        const stu = portalState.students.find((s) => s.docId === r.docId);
+        if (stu) setGradeEntry(stu, teacherSelectedTerm, tch, { wwItems: r.wwItems, ptItems: r.ptItems, stItems: r.stItems, termExam: r.termExam, finalGrade: r.finalGrade });
+      });
+      closeModal('modal-teacher-paste-grid');
+      renderTeacherGradebookTable();
+      await saveTeacherGradebook();
+    }
+
+    function exportTeacherClassWorkbook(format = 'xlsx') {
+      if (!window.XLSX) return;
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      const roster = sortByNameAZ(portalState.students.filter((s) => s.gradeLevel === teacherSelectedGrade && s.sectionName === teacherSelectedSection));
+      const aoa = [['Student ID', 'Student Name', 'Term Exam', 'Final Grade']];
+      roster.forEach((st) => {
+        const e = getGradeEntry(st, teacherSelectedTerm, tch);
+        aoa.push([st.studentId, st.name, e.termExam || '', e.finalGrade || '']);
+      });
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Grades');
+      XLSX.writeFile(wb, `${teacherSelectedGrade}_${teacherSelectedSection}_${teacherSelectedTerm}.${format}`);
+    }
+
+    // --- ADVISER PORTAL ---
+    function renderAdviserPortal() {
+      const tch = portalState.teachers.find((t) => (t.currentId || t.defaultId) === currentSession.userId);
+      if (!tch) return;
+      document.getElementById('adv-welcome-name').textContent = tch.name;
+      document.getElementById('adv-own-id').textContent = tch.currentId || tch.defaultId;
+      const sections = portalState.sections.filter((s) => s.adviserDocId === tch.docId || makeSectionKey(s.gradeLevel, s.sectionName) === tch.advisorySectionKey);
+      document.getElementById('adv-assigned-count').textContent = sections.length;
+      const secSel = document.getElementById('adv-section-select');
+      secSel.innerHTML = sections.length ? sections.map((s) => `<option value="${makeSectionKey(s.gradeLevel, s.sectionName)}">${s.gradeLevel} — ${s.sectionName}</option>`).join('') : `<option value="">No Advisory Section</option>`;
+      if (!adviserSelectedSectionKey && sections.length) adviserSelectedSectionKey = makeSectionKey(sections[0].gradeLevel, sections[0].sectionName);
+      secSel.value = adviserSelectedSectionKey;
+
+      const parsed = parseSectionKey(adviserSelectedSectionKey);
+      const roster = portalState.students.filter((s) => s.gradeLevel === parsed.gradeLevel && s.sectionName === parsed.sectionName);
+      document.getElementById('adv-student-count-pill').textContent = `${roster.length} students`;
+
+      const subMap = getSectionSubjectAssignments(parsed.gradeLevel, parsed.sectionName);
+      const subs = [...new Set([...PRESET_SUBJECTS, ...Object.keys(subMap)])].sort();
+      const subSel = document.getElementById('adv-subject-select');
+      subSel.innerHTML = `<option value="ALL">All Subjects (Consolidated)</option>` + subs.map((s) => `<option value="${s}">${s}</option>`).join('');
+      subSel.value = adviserSelectedSubjectFilter;
+
+      const grid = document.getElementById('adv-subject-assignments-grid');
+      const sortedTeachers = sortByNameAZ(portalState.teachers);
+      let configured = 0;
+      grid.innerHTML = subs.map((sub) => {
+        const val = subMap[sub] || '';
+        if (val) configured++;
+        return `<div class="portal-surface-alt rounded-2xl p-3.5 space-y-1.5">
+          <label class="block text-xs font-extrabold">${escapeHtml(sub)}</label>
+          <select onchange="handleAdviserSubjectTeacherSelect('${escapeHtml(sub)}', this.value)" class="portal-input w-full rounded-xl px-2.5 py-1.5 text-xs font-semibold">
+            <option value="">— Select Teacher —</option>
+            <option value="N/A" ${val === 'N/A' ? 'selected' : ''}>N/A</option>
+            ${sortedTeachers.map((t) => `<option value="${t.docId}" ${val === t.docId ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('')}
+          </select>
+        </div>`;
+      }).join('');
+      document.getElementById('adv-selected-teachers-badge').textContent = `${configured} subject(s) configured`;
+
+      const pre = getPreSelectedTeachersForSection(parsed.gradeLevel, parsed.sectionName);
+      let slots = roster.length * pre.length, done = 0;
+      const lacking = [];
+      document.getElementById('adv-consolidated-thead').innerHTML = `<tr><th class="py-3 px-5">Student</th>${pre.map((t) => `<th class="py-3 px-3 text-center">${escapeHtml(t.subject)}</th>`).join('')}<th class="py-3 px-4 text-center">Avg</th></tr>`;
+      document.getElementById('adv-consolidated-tbody').innerHTML = sortByNameAZ(roster).map((stu) => {
+        const nums = [], missing = [];
+        const cells = pre.map((t) => {
+          const e = getGradeEntry(stu, adviserSelectedTerm, t);
+          if (String(e.finalGrade || '').trim()) { done++; nums.push(parseFloat(e.finalGrade)); }
+          else missing.push(t.subject);
+          return `<td class="py-2.5 px-3 text-center font-mono ${e.finalGrade ? 'font-bold text-emerald-500' : 'text-theme-muted'}">${escapeHtml(e.finalGrade || '—')}</td>`;
+        }).join('');
+        if (missing.length) lacking.push({ name: stu.name, missing });
+        const avg = pre.length && nums.length ? (nums.reduce((a, b) => a + b, 0) / pre.length).toFixed(2) : '—';
+        return `<tr><td class="py-2.5 px-5 font-bold">${escapeHtml(stu.name)}</td>${cells}<td class="py-2.5 px-4 text-center font-mono font-extrabold text-indigo-500">${avg}</td></tr>`;
+      }).join('');
+
+      const pct = slots ? Math.round((done / slots) * 100) : 0;
+      document.getElementById('adv-completeness-pct').textContent = `${pct}%`;
+      document.getElementById('adv-completeness-badge').textContent = `${pct}%`;
+      document.getElementById('adv-completeness-fraction').textContent = `(${done} of ${slots} entries)`;
+      document.getElementById('adv-completeness-bar').style.width = `${pct}%`;
+      document.getElementById('adv-lacking-students-count').textContent = `${lacking.length} student(s)`;
+      document.getElementById('adv-lacking-grades-list').innerHTML = lacking.slice(0, 12).map((l) => `<div class="portal-surface-alt rounded-xl p-2.5 text-xs"><strong>${escapeHtml(l.name)}</strong><div class="text-amber-500">Missing: ${escapeHtml(l.missing.join(', '))}</div></div>`).join('');
+    }
+    function handleAdviserSectionChange(k) { adviserSelectedSectionKey = k; renderAdviserPortal(); }
+    function handleAdviserTermChange(t) { adviserSelectedTerm = t; renderAdviserPortal(); }
+    function handleAdviserSubjectChange(s) { adviserSelectedSubjectFilter = s; renderAdviserPortal(); }
+    function handleAdviserSubjectTeacherSelect(sub, tchId) {
+      const k = adviserSelectedSectionKey;
+      if (!k) return;
+      if (!portalState.advisorySubjectAssignments[k]) portalState.advisorySubjectAssignments[k] = {};
+      if (!tchId) delete portalState.advisorySubjectAssignments[k][sub];
+      else portalState.advisorySubjectAssignments[k][sub] = tchId;
+      saveState();
+      renderAdviserPortal();
+    }
+    async function saveAdviserSubjectTeachers() {
+      const p = parseSectionKey(adviserSelectedSectionKey);
+      const map = getSectionSubjectAssignments(p.gradeLevel, p.sectionName);
+      const assignments = Object.entries(map).map(([sub, val]) => {
+        if (val === 'N/A') return { gradeLevel: p.gradeLevel, sectionName: p.sectionName, subject: sub, teacherId: 'N/A', teacherName: 'N/A' };
+        const t = getTeacherByDocId(val);
+        return t ? { gradeLevel: p.gradeLevel, sectionName: p.sectionName, subject: sub, teacherId: t.currentId || t.defaultId, teacherName: t.name } : null;
+      }).filter(Boolean);
+      const res = await postAuthedSheet({ action: 'sync_subject_teachers', scope: p, assignments });
+      showToast(res && res.status === 'success' ? 'Subject teachers synced!' : 'Saved locally.', res && res.status === 'success' ? 'success' : 'warning');
+    }
+    function downloadAdviserSubjectExcel(format = 'xlsx') {
+      if (!window.XLSX) return;
+      const p = parseSectionKey(adviserSelectedSectionKey);
+      const pre = getPreSelectedTeachersForSection(p.gradeLevel, p.sectionName);
+      const roster = sortByNameAZ(portalState.students.filter((s) => s.gradeLevel === p.gradeLevel && s.sectionName === p.sectionName));
+      const aoa = [['Student ID', 'Name', ...pre.map((t) => t.subject)]];
+      roster.forEach((s) => aoa.push([s.studentId, s.name, ...pre.map((t) => getGradeEntry(s, adviserSelectedTerm, t).finalGrade || '')]));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Consolidated');
+      XLSX.writeFile(wb, `${p.gradeLevel}_${p.sectionName}_${adviserSelectedTerm}.${format}`);
+    }
+
+    // --- ADMIN PORTAL ---
+    function isSessionMainAdmin() { return Boolean(currentSession && currentSession.isMainAdmin); }
+
+    function renderAdminPortal() {
+      const b = portalState.branding;
+      document.getElementById('adm-portal-name').value = b.portalName;
+      document.getElementById('adm-portal-subtitle').value = b.portalSubtitle;
+      const isMain = isSessionMainAdmin();
+      document.getElementById('adm-session-authority-badge').textContent = isMain ? 'Main Administrator' : 'Added Administrator';
+      document.getElementById('adm-role-management-actions').classList.toggle('hidden', !isMain);
+      document.getElementById('adm-role-management-actions').classList.toggle('flex', isMain);
+      document.getElementById('adm-added-admin-restriction-banner').classList.toggle('hidden', isMain);
+
+      document.getElementById('adm-accounts-tbody').innerHTML = sortByNameAZ(portalState.admins).map((adm) => `
+        <tr>
+          <td class="py-3 px-6 font-bold">${escapeHtml(adm.name)}</td>
+          <td class="py-3 px-4">${escapeHtml(adm.adminRole)}</td>
+          <td class="py-3 px-4 font-mono">${isMain || adm.adminId === currentSession.userId ? escapeHtml(adm.adminId) : '••••••'}</td>
+          <td class="py-3 px-4">${adm.isMainAdmin ? '<span class="text-emerald-500 font-bold">Protected</span>' : 'Standard'}</td>
+          <td class="py-3 px-6 text-right space-x-1.5 whitespace-nowrap">
+            ${isMain && !adm.isMainAdmin ? `<button type="button" onclick="handleAdminResetPassword('${escapeHtml(adm.adminId)}')" class="portal-btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-bold">Reset PW</button>` : ''}
+            ${isMain && !adm.isMainAdmin ? `<button type="button" onclick="promptDeleteAccount('admin','${escapeHtml(adm.docId)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-600 text-white">Delete</button>` : '—'}
+          </td>
+        </tr>`).join('');
+
+      renderAdminTeachersTable();
+      renderAdminVerticalGradeLevels();
+      renderAdminRosterFilterControls();
+      renderAdminStudentsTable();
+    }
+
+    function renderAdminTeachersTable() {
+      const isMain = isSessionMainAdmin();
+      let list = sortByNameAZ(portalState.teachers);
+      if (adminTeacherFilterGrade !== 'ALL') list = list.filter((t) => parseSectionKey(t.advisorySectionKey).gradeLevel === adminTeacherFilterGrade);
+      document.getElementById('adm-teachers-tbody').innerHTML = list.map((t) => {
+        const uid = t.currentId || t.defaultId;
+        return `<tr>
+          <td class="py-3 px-6 font-bold">${escapeHtml(t.name)}</td>
+          <td class="py-3 px-4">${escapeHtml(t.sex || 'Male')}</td>
+          <td class="py-3 px-4">${escapeHtml(t.role)}</td>
+          <td class="py-3 px-4">${escapeHtml(getTeacherSubjects(t).join(', '))}</td>
+          <td class="py-3 px-4">${escapeHtml(t.advisorySectionKey || '—')}</td>
+          <td class="py-3 px-4 font-mono">${escapeHtml(uid)}</td>
+          <td class="py-3 px-6 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="handleAdminResetPassword('${escapeHtml(uid)}')" class="portal-btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-bold">Reset PW</button>
+            ${isMain ? `<button type="button" onclick="promptDeleteAccount('teacher','${escapeHtml(t.docId)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-600 text-white">Delete</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+    function handleAdminTeacherGradeChange(g) { adminTeacherFilterGrade = g; renderAdminTeachersTable(); }
+
+    function renderAdminVerticalGradeLevels() {
+      document.getElementById('adm-vertical-grade-levels').innerHTML = GRADE_LEVELS.map((g) => {
+        const secs = portalState.sections.filter((s) => s.gradeLevel === g);
+        return `<div class="portal-surface-alt rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-sm">${g}</span>
+            ${secs.map((s) => `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl portal-card text-xs font-bold">
+              <button type="button" onclick="filterAdminRosterToSection('${g}','${escapeHtml(s.sectionName)}')">${escapeHtml(s.sectionName)}</button>
+              <button type="button" onclick="promptDeleteSection('${makeSectionKey(g, s.sectionName)}')" class="text-rose-500">×</button>
+            </span>`).join('')}
+          </div>
+          <button type="button" onclick="openAdminQuickSectionModal('${g}')" class="portal-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">+ Section</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderAdminRosterFilterControls() {
+      document.getElementById('adm-filter-grade').value = adminFilterGrade;
+      const secs = adminFilterGrade === 'ALL' ? portalState.sections : portalState.sections.filter((s) => s.gradeLevel === adminFilterGrade);
+      document.getElementById('adm-filter-section').innerHTML = `<option value="ALL">All Sections</option>` + secs.map((s) => `<option value="${escapeHtml(s.sectionName)}">${escapeHtml(s.sectionName)}</option>`).join('');
+      document.getElementById('adm-filter-section').value = adminFilterSection;
+      const isFilt = adminFilterGrade !== 'ALL' || adminFilterSection !== 'ALL';
+      document.getElementById('adm-active-roster-filter-badge').textContent = isFilt ? `${adminFilterGrade} — ${adminFilterSection}` : 'Showing: All Sections';
+      document.getElementById('adm-show-all-roster-btn').classList.toggle('hidden', !isFilt);
+    }
+    function filterAdminRosterToSection(g, s) { adminFilterGrade = g; adminFilterSection = s; renderAdminRosterFilterControls(); renderAdminStudentsTable(); }
+    function clearAdminRosterFilters() { adminFilterGrade = 'ALL'; adminFilterSection = 'ALL'; renderAdminRosterFilterControls(); renderAdminStudentsTable(); }
+    function handleAdminFilterGradeChange(g) { adminFilterGrade = g; adminFilterSection = 'ALL'; renderAdminRosterFilterControls(); renderAdminStudentsTable(); }
+    function handleAdminFilterSectionChange(s) { adminFilterSection = s; renderAdminRosterFilterControls(); renderAdminStudentsTable(); }
+
+    function renderAdminStudentsTable() {
+      const isMain = isSessionMainAdmin();
+      const sexF = document.getElementById('adm-filter-sex').value;
+      const q = (document.getElementById('adm-student-search').value || '').toLowerCase();
+      const list = portalState.students.filter((st) =>
+        (adminFilterGrade === 'ALL' || st.gradeLevel === adminFilterGrade) &&
+        (adminFilterSection === 'ALL' || st.sectionName === adminFilterSection) &&
+        (sexF === 'ALL' || (st.sex || 'Male') === sexF) &&
+        (!q || st.name.toLowerCase().includes(q) || st.studentId.toLowerCase().includes(q))
+      );
+      const tbody = document.getElementById('adm-students-tbody');
+      tbody.innerHTML = '';
+      ['Male', 'Female'].forEach((sex) => {
+        const grp = sortByNameAZ(list.filter((s) => (s.sex || 'Male') === sex));
+        if (!grp.length) return;
+        tbody.innerHTML += `<tr><td colspan="6" class="py-1.5 px-6 font-bold uppercase text-[11px]" style="background:${sex === 'Male' ? 'var(--male-soft)' : 'var(--female-soft)'};color:${sex === 'Male' ? 'var(--male-text)' : 'var(--female-text)'}">${sex} (${grp.length})</td></tr>`;
+        grp.forEach((st) => {
+          tbody.innerHTML += `<tr>
+            <td class="py-3 px-6 font-bold">${escapeHtml(st.name)}</td>
+            <td class="py-3 px-4">${escapeHtml(st.sex || 'Male')}</td>
+            <td class="py-3 px-4 font-mono">${escapeHtml(st.studentId)}</td>
+            <td class="py-3 px-4">${escapeHtml(st.gradeLevel)}</td>
+            <td class="py-3 px-4">${escapeHtml(st.sectionName)}</td>
+            <td class="py-3 px-6 text-right space-x-1.5 whitespace-nowrap">
+              <button type="button" onclick="handleAdminResetPassword('${escapeHtml(st.studentId)}')" class="portal-btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-bold">Reset PW</button>
+              ${isMain ? `<button type="button" onclick="promptDeleteAccount('student','${escapeHtml(st.docId)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-600 text-white">Delete</button>` : ''}
+            </td>
+          </tr>`;
+        });
+      });
+    }
+
+    function saveAdminPortalBranding() {
+      portalState.branding.portalName = document.getElementById('adm-portal-name').value.trim() || 'LJNHS EduGrade Portal';
+      portalState.branding.portalSubtitle = document.getElementById('adm-portal-subtitle').value.trim() || '';
+      portalState.branding.welcomeTitle = `Welcome to ${portalState.branding.portalName}`;
+      saveState(); applyBranding(); showToast('Portal branding saved.', 'success');
+    }
+
+    async function saveAllAdminPortalChanges() {
+      saveAdminPortalBranding();
+      await hydrateAccountsFromGoogleSheet();
+      renderAdminPortal();
+      showToast('Synced with Google Sheets.', 'success');
+    }
+
+    function openAdminAddRoleModal() { openModal('modal-adm-add-role'); }
+    async function saveAdditionalAdminRole(e) {
+      e.preventDefault();
+      const userId = document.getElementById('adm-new-role-id').value.trim();
+      const password = document.getElementById('adm-new-role-pass').value.trim();
+      const name = document.getElementById('adm-new-role-name').value.trim();
+      const role = document.getElementById('adm-new-role-preset').value;
+      const res = await postAuthedSheet({ action: 'sync_users', users: [{ userId, password, name, role }] });
+      if (res && res.status === 'success') {
+        closeModal('modal-adm-add-role');
+        await hydrateAccountsFromGoogleSheet();
+        renderAdminPortal();
+        showToast('Administrator account created.', 'success');
+      } else showToast((res && res.message) || 'Failed.', 'error');
+    }
+
+    function openAdminAddTeacherSheetModal() { document.getElementById('adm-tch-paste-area').value = ''; openModal('modal-adm-add-teacher-sheet'); }
+    async function savePastedTeachers() {
+      const lines = document.getElementById('adm-tch-paste-area').value.split('\n').map((l) => l.trim()).filter(Boolean);
+      const users = lines.map((l) => {
+        const c = l.split('\t').map((x) => x.trim());
+        return { userId: c[0], password: c[1], name: c[2], sex: c[3] || 'Male', subject: c[4] || '', role: c[5] || 'Subject Teacher', gradeLevel: c[6] || '', sectionName: c[7] || '' };
+      }).filter((u) => u.userId && u.password);
+      if (!users.length) return showToast('No valid rows found.', 'warning');
+      const res = await postAuthedSheet({ action: 'sync_users', users });
+      if (res && res.status === 'success') {
+        closeModal('modal-adm-add-teacher-sheet');
+        await hydrateAccountsFromGoogleSheet();
+        renderAdminPortal();
+        showToast(`Saved ${users.length} teacher(s).`, 'success');
+      } else showToast((res && res.message) || 'Failed.', 'error');
+    }
+
+    function openAdminAddStudentSheetModal() { document.getElementById('adm-stu-paste-area').value = ''; openModal('modal-adm-add-student-sheet'); }
+    async function savePastedStudents() {
+      const lines = document.getElementById('adm-stu-paste-area').value.split('\n').map((l) => l.trim()).filter(Boolean);
+      const users = lines.map((l) => {
+        const c = l.split('\t').map((x) => x.trim());
+        return { userId: c[0], password: c[1], name: c[2], sex: c[3] || 'Male', role: 'Student', gradeLevel: c[4] || 'Grade 7', sectionName: c[5] || 'General' };
+      }).filter((u) => u.userId && u.password);
+      if (!users.length) return showToast('No valid rows found.', 'warning');
+      const res = await postAuthedSheet({ action: 'sync_users', users });
+      if (res && res.status === 'success') {
+        closeModal('modal-adm-add-student-sheet');
+        await hydrateAccountsFromGoogleSheet();
+        renderAdminPortal();
+        showToast(`Saved ${users.length} student(s).`, 'success');
+      } else showToast((res && res.message) || 'Failed.', 'error');
+    }
+
+    function openAdminQuickSectionModal(g) {
+      document.getElementById('adm-sec-grade').value = g;
+      document.getElementById('adm-sec-name').value = '';
+      document.getElementById('adm-sec-adviser').innerHTML = `<option value="">— None —</option>` + sortByNameAZ(portalState.teachers).map((t) => `<option value="${t.docId}">${escapeHtml(t.name)}</option>`).join('');
+      openModal('modal-adm-quick-section');
+    }
+    function saveAdminQuickSection(e) {
+      e.preventDefault();
+      const g = document.getElementById('adm-sec-grade').value, s = document.getElementById('adm-sec-name').value.trim(), adv = document.getElementById('adm-sec-adviser').value;
+      ensureSectionExists(g, s, adv);
+      if (adv) {
+        const t = getTeacherByDocId(adv);
+        if (t) { t.role = 'Subject Teacher & Adviser'; t.advisorySectionKey = makeSectionKey(g, s); }
+      }
+      saveState(); closeModal('modal-adm-quick-section'); renderAdminPortal(); showToast(`Created ${g} — ${s}.`, 'success');
+    }
+
+    function promptDeleteSection(secKey) {
+      const p = parseSectionKey(secKey);
+      document.getElementById('adm-del-sec-key').value = secKey;
+      document.getElementById('adm-del-sec-title').textContent = `Delete ${p.gradeLevel} — ${p.sectionName}?`;
+      const cnt = portalState.students.filter((s) => s.gradeLevel === p.gradeLevel && s.sectionName === p.sectionName).length;
+      document.getElementById('adm-del-sec-details').textContent = `Removes ${cnt} student(s) and all grades for this section.`;
+      openModal('modal-adm-delete-section');
+    }
+    async function confirmDeleteSection() {
+      const p = parseSectionKey(document.getElementById('adm-del-sec-key').value);
+      await postAuthedSheet({ action: 'delete_section', gradeLevel: p.gradeLevel, sectionName: p.sectionName });
+      portalState.sections = portalState.sections.filter((s) => makeSectionKey(s.gradeLevel, s.sectionName) !== makeSectionKey(p.gradeLevel, p.sectionName));
+      await hydrateAccountsFromGoogleSheet();
+      closeModal('modal-adm-delete-section');
+      renderAdminPortal();
+      showToast('Section deleted.', 'info');
+    }
+
+    function promptDeleteAccount(type, docId) {
+      document.getElementById('adm-del-acc-type').value = type;
+      document.getElementById('adm-del-acc-doc-id').value = docId;
+      openModal('modal-adm-confirm-delete');
+    }
+    async function executeConfirmedAdminDelete() {
+      const type = document.getElementById('adm-del-acc-type').value;
+      const docId = document.getElementById('adm-del-acc-doc-id').value;
+      let uid = '';
+      if (type === 'admin') { const a = portalState.admins.find((x) => x.docId === docId); if (a) uid = a.adminId; }
+      else if (type === 'teacher') { const t = portalState.teachers.find((x) => x.docId === docId); if (t) uid = t.currentId || t.defaultId; }
+      else if (type === 'student') { const s = portalState.students.find((x) => x.docId === docId); if (s) uid = s.studentId; }
+      if (uid) await postAuthedSheet({ action: 'delete_user', userId: uid });
+      await hydrateAccountsFromGoogleSheet();
+      closeModal('modal-adm-confirm-delete');
+      renderAdminPortal();
+      showToast('Account deleted.', 'info');
+    }
+
+    function downloadAllTeachersCredentials(format = 'xlsx') {
+      if (!window.XLSX) return;
+      const rows = [['Name', 'Sex', 'Role', 'Subjects', 'Advisory Section', 'User ID']];
+      sortByNameAZ(portalState.teachers).forEach((t) => rows.push([t.name, t.sex || 'Male', t.role, getTeacherSubjects(t).join(', '), t.advisorySectionKey || '', t.currentId || t.defaultId]));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Teachers');
+      XLSX.writeFile(wb, `LJNHS_Teachers.${format}`);
+    }
+    function downloadTemplateFile(kind, format = 'xlsx') {
+      if (!window.XLSX) return;
+      const aoa = kind === 'admins'
+        ? [['Admin ID', 'Password', 'Full Name', 'Role']]
+        : [['Student ID', 'Password', 'Full Name', 'Sex', 'Grade Level', 'Section']];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Template');
+      XLSX.writeFile(wb, `LJNHS_${kind}_template.${format}`);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setThemeMode(localStorage.getItem(THEME_STORAGE_KEY) || 'system');
+      loadLocalState();
+      restorePersistedSession();
+      renderCurrentPortalView();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
